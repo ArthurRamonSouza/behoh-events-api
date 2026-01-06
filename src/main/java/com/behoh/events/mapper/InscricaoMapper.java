@@ -23,6 +23,6 @@ public interface InscricaoMapper {
     @Mapping(target = "dataInscricao", ignore = true)
     Inscricao toInscricao(InscricaoRequestDTO dto);
 
-    List<InscricaoResponseDTO> tResponseDTOList(List<Inscricao> inscricoes);
+    List<InscricaoResponseDTO> toResponseDTOList(List<Inscricao> inscricoes);
 
 }
