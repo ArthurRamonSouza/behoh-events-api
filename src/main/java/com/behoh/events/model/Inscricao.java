@@ -25,6 +25,7 @@ import lombok.Setter;
 @Entity
 @Table(name ="inscricoes")
 public class Inscricao {
+    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
