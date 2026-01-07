@@ -1,4 +1,4 @@
-package com.behoh.events.dto;
+package com.behoh.events.dto.usuario;
 
 import jakarta.validation.constraints.NotBlank;
 
