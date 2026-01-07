@@ -81,7 +81,7 @@ public class InscricaoController {
         return ResponseEntity.ok(atualizada);
     }
 
-    @DeleteMapping("/usuario/{usuarioId}/evento/{eventoId}")
+    @DeleteMapping("/usuario/{usuarioId}/evento/{eventoId}/cancelar")
     public ResponseEntity<Void> deletar(@PathVariable @Positive Long usuarioId, @PathVariable @Positive Long eventoId) {
         inscricaoService.deletar(usuarioId, eventoId);
         return ResponseEntity.noContent().build();

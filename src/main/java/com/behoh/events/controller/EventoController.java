@@ -62,7 +62,7 @@ public class EventoController {
         return ResponseEntity.ok(eventoAtualizado);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id}/deletar")
     public ResponseEntity<Void> deletar(@PathVariable @Positive Long id) {
         eventoService.deletar(id);
         return ResponseEntity.noContent().build();

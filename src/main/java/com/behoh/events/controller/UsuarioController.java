@@ -62,7 +62,7 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioAtualizado);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id}/deletar")
     public ResponseEntity<Void> deletar(@PathVariable @Positive Long id) {
         usuarioService.deletar(id);
         return ResponseEntity.noContent().build();
