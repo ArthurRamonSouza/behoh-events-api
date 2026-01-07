@@ -25,8 +25,6 @@ public interface UsuarioMapper {
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
-    void updateEntityFromDto(
-            UsuarioUpdateDTO dto,
-            @MappingTarget Usuario usuario
-    );
+    void updateEntityFromDto(UsuarioUpdateDTO dto, @MappingTarget Usuario usuario);
+    
 }
