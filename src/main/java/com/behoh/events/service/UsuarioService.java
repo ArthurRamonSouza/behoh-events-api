@@ -25,6 +25,7 @@ public class UsuarioService {
     @Transactional()
     public UsuarioResponseDTO criar(UsuarioRequestDTO usuarioRequest) {
         Usuario usuario = usuarioMapper.toEntity(usuarioRequest);
+        usuario = usuarioRepository.save(usuario);
         return usuarioMapper.toResponseDTO(usuario); 
     }   
     
