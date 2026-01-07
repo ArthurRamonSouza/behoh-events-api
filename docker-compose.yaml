@@ -1,0 +1,33 @@
+name: behoh-events
+services:
+  # Serviço do Banco de Dados
+  db:
+    image: postgres:15-alpine
+    container_name: behoh-postgres-db
+    restart: always
+    environment:
+      POSTGRES_DB: behoh_events
+      POSTGRES_USER: user_behoh
+      POSTGRES_PASSWORD: password_behoh
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Serviço da sua API Java
+  api:
+    build: .
+    container_name: behoh-events-api
+    restart: on-failure
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/behoh_events
+      SPRING_DATASOURCE_USERNAME: user_behoh
+      SPRING_DATASOURCE_PASSWORD: password_behoh
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+volumes:
+  postgres_data:
