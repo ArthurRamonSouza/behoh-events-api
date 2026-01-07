@@ -51,7 +51,7 @@ public class EventoController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<EventoResponseDTO>> buscarTodos(@PageableDefault(size = 10, sort = "data") Pageable pageable) {
+    public ResponseEntity<Page<EventoResponseDTO>> buscarTodos(@PageableDefault(size = 10, sort = "dataInicio") Pageable pageable) {
         Page<EventoResponseDTO> eventos = eventoService.buscarTodos(pageable);
         return ResponseEntity.ok(eventos);
     }
