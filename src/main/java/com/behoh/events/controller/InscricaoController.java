@@ -1,8 +1,10 @@
 package com.behoh.events.controller;
 
 import java.net.URI;
-import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -51,14 +53,18 @@ public class InscricaoController {
     }
 
     @GetMapping("/usuario/{usuarioId}")
-    public ResponseEntity<List<InscricaoResponseDTO>> inscricoesUsuario(@PathVariable @Positive Long usuarioId) {
-        List<InscricaoResponseDTO> inscricoes = inscricaoService.buscarPorUsuarioId(usuarioId);
+    public ResponseEntity<Page<InscricaoResponseDTO>> inscricoesUsuario(
+        @PathVariable @Positive Long usuarioId, 
+        @PageableDefault(size = 10, sort = "dataInscricao") Pageable pageable) {
+        Page<InscricaoResponseDTO> inscricoes = inscricaoService.buscarPorUsuarioId(usuarioId, pageable);
         return ResponseEntity.ok(inscricoes);
     }
 
     @GetMapping("/evento/{eventoId}")
-    public ResponseEntity<List<InscricaoResponseDTO>> inscricoesEvento(@PathVariable @Positive Long eventoId) {
-        List<InscricaoResponseDTO> inscricoes = inscricaoService.buscarPorEventoId(eventoId);
+    public ResponseEntity<Page<InscricaoResponseDTO>> inscricoesEvento(
+        @PathVariable @Positive Long eventoId,
+        @PageableDefault(size = 10, sort = "dataInscricao") Pageable pageable) {
+        Page<InscricaoResponseDTO> inscricoes = inscricaoService.buscarPorEventoId(eventoId, pageable);
         return ResponseEntity.ok(inscricoes);
     }
 

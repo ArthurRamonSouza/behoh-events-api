@@ -2,6 +2,9 @@ package com.behoh.events.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -78,15 +81,15 @@ public class InscricaoService {
     }
 
     @Transactional(readOnly = true)
-    public List<InscricaoResponseDTO> buscarPorUsuarioId(Long id) {
-        List<Inscricao> inscricoes = inscricaoRepository.findByUsuarioId(id);
-        return inscricaoMapper.toResponseDTOList(inscricoes);
+    public Page<InscricaoResponseDTO> buscarPorUsuarioId(Long id, Pageable pageable) {
+        Page<Inscricao> inscricoes = inscricaoRepository.findByUsuarioId(id, pageable);
+        return inscricoes.map(inscricaoMapper::toResponseDTO);
     }
 
     @Transactional(readOnly = true)
-    public List<InscricaoResponseDTO> buscarPorEventoId(Long id) {
-        List<Inscricao> inscricoes = inscricaoRepository.findByEventoId(id);
-        return inscricaoMapper.toResponseDTOList(inscricoes);
+    public Page<InscricaoResponseDTO> buscarPorEventoId(Long id, Pageable pageable) {
+        Page<Inscricao> inscricoes = inscricaoRepository.findByEventoId(id, pageable);
+        return inscricoes.map(inscricaoMapper::toResponseDTO);
     }
 
 }
