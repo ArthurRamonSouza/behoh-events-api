@@ -9,7 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.behoh.events.dto.ErrorResponse;
+import com.behoh.events.dto.error.ErrorResponse;
 
 import jakarta.validation.ConstraintViolationException;
 

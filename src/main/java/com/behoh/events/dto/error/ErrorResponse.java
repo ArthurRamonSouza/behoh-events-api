@@ -1,4 +1,4 @@
-package com.behoh.events.dto;
+package com.behoh.events.dto.error;
 
 import java.time.LocalDateTime;
 import java.util.List;
