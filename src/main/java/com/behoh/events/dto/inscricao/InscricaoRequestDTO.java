@@ -1,4 +1,4 @@
-package com.behoh.events.dto;
+package com.behoh.events.dto.inscricao;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

@@ -17,8 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.behoh.events.dto.InscricaoRequestDTO;
-import com.behoh.events.dto.InscricaoResponseDTO;
+import com.behoh.events.dto.inscricao.InscricaoRequestDTO;
+import com.behoh.events.dto.inscricao.InscricaoResponseDTO;
+import com.behoh.events.dto.inscricao.InscricaoUpdateDTO;
 import com.behoh.events.service.InscricaoService;
 
 import jakarta.validation.Valid;
@@ -53,7 +54,7 @@ public class InscricaoController {
     }
 
     @GetMapping("/usuario/{usuarioId}")
-    public ResponseEntity<Page<InscricaoResponseDTO>> inscricoesUsuario(
+    public ResponseEntity<Page<InscricaoResponseDTO>> buscarPorUsuario(
         @PathVariable @Positive Long usuarioId, 
         @PageableDefault(size = 10, sort = "dataInscricao") Pageable pageable) {
         Page<InscricaoResponseDTO> inscricoes = inscricaoService.buscarPorUsuarioId(usuarioId, pageable);
@@ -61,17 +62,29 @@ public class InscricaoController {
     }
 
     @GetMapping("/evento/{eventoId}")
-    public ResponseEntity<Page<InscricaoResponseDTO>> inscricoesEvento(
+    public ResponseEntity<Page<InscricaoResponseDTO>> buscarPorEvento(
         @PathVariable @Positive Long eventoId,
         @PageableDefault(size = 10, sort = "dataInscricao") Pageable pageable) {
         Page<InscricaoResponseDTO> inscricoes = inscricaoService.buscarPorEventoId(eventoId, pageable);
         return ResponseEntity.ok(inscricoes);
     }
 
-   @PutMapping("/usuario/{usuarioId}/evento/{eventoId}/check-in")
+    @PutMapping("/usuario/{usuarioId}/evento/{eventoId}/check-in")
     public ResponseEntity<InscricaoResponseDTO> registrarEntrada(@PathVariable @Positive Long usuarioId, @PathVariable @Positive Long eventoId) {
         InscricaoResponseDTO entradaRegistrada = inscricaoService.registrarEntrada(usuarioId, eventoId);
         return ResponseEntity.ok(entradaRegistrada);
+    }
+
+    @PutMapping("/usuario/{usuarioId}/evento/{eventoId}")
+    public ResponseEntity<InscricaoResponseDTO> atualizar(@PathVariable @Positive Long usuarioId, @PathVariable @Positive Long eventoId, @RequestBody @Valid InscricaoUpdateDTO inscricaoUpdate) {
+        InscricaoResponseDTO atualizada = inscricaoService.atualizar(usuarioId, eventoId, inscricaoUpdate);
+        return ResponseEntity.ok(atualizada);
+    }
+
+    @DeleteMapping("/usuario/{usuarioId}/evento/{eventoId}")
+    public ResponseEntity<Void> deletar(@PathVariable @Positive Long usuarioId, @PathVariable @Positive Long eventoId) {
+        inscricaoService.deletar(usuarioId, eventoId);
+        return ResponseEntity.noContent().build();
     }
 
 }

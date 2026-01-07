@@ -8,8 +8,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.behoh.events.dto.InscricaoRequestDTO;
-import com.behoh.events.dto.InscricaoResponseDTO;
+import com.behoh.events.dto.inscricao.InscricaoRequestDTO;
+import com.behoh.events.dto.inscricao.InscricaoResponseDTO;
+import com.behoh.events.dto.inscricao.InscricaoUpdateDTO;
 import com.behoh.events.exception.ResourceNotFoundException;
 import com.behoh.events.mapper.InscricaoMapper;
 import com.behoh.events.model.Evento;
@@ -58,25 +59,23 @@ public class InscricaoService {
         return inscricaoMapper.toResponseDTO(inscricao);
     }
 
+    private Inscricao buscarEntidadePorUsuarioIdEEventoId(Long usuarioId, Long eventoId) {
+        return inscricaoRepository.findByUsuarioIdAndEventoId(usuarioId, eventoId)
+        .orElseThrow(() -> new ResourceNotFoundException("Inscricao", "IDs", String.format("Usuario %d e Evento %d", usuarioId, eventoId)));
+    }
+
     @Transactional
     public InscricaoResponseDTO registrarEntrada(Long usuarioId, Long eventoId) {
-        Inscricao inscricao = inscricaoRepository.findByUsuarioIdAndEventoId(usuarioId, eventoId)
-        .orElseThrow(() -> new ResourceNotFoundException("Inscricao", "IDs", String.format("Usuario %d e Evento %d", usuarioId, eventoId)));
-        
+        Inscricao inscricao = this.buscarEntidadePorUsuarioIdEEventoId(usuarioId, eventoId);
         entradaEventoValidators.forEach(validator -> validator.validar(inscricao));
-
         inscricao.setEntradaRealizada(true);
-        Inscricao inscricaoAtualizada = inscricaoRepository.save(inscricao);
-        return inscricaoMapper.toResponseDTO(inscricaoAtualizada);
+        return inscricaoMapper.toResponseDTO(inscricao);
     }
 
     @Transactional
     public void cancelarInscricao(Long usuarioId, Long eventoId) {
-        Inscricao inscricao = inscricaoRepository.findByUsuarioIdAndEventoId(usuarioId, eventoId)
-        .orElseThrow(() -> new ResourceNotFoundException("Inscricao", "IDs", String.format("Usuario %d e Evento %d", usuarioId, eventoId)));
-
+        Inscricao inscricao = this.buscarEntidadePorUsuarioIdEEventoId(usuarioId, eventoId);
         cancelarInscricaoValidators.forEach(validator -> validator.validar(inscricao));
-
         inscricaoRepository.delete(inscricao);
     }
 
@@ -90,6 +89,18 @@ public class InscricaoService {
     public Page<InscricaoResponseDTO> buscarPorEventoId(Long id, Pageable pageable) {
         Page<Inscricao> inscricoes = inscricaoRepository.findByEventoId(id, pageable);
         return inscricoes.map(inscricaoMapper::toResponseDTO);
+    }
+
+    @Transactional
+    public InscricaoResponseDTO atualizar(Long usuarioId, Long eventoId, InscricaoUpdateDTO inscricaoUpdate) {
+        Inscricao inscricaoExistente = this.buscarEntidadePorUsuarioIdEEventoId(usuarioId, eventoId);
+        inscricaoMapper.updateEntityFromDto(inscricaoUpdate, inscricaoExistente);
+        return inscricaoMapper.toResponseDTO(inscricaoExistente);
+    }
+
+    @Transactional
+    public void deletar(Long usuarioId, Long eventoId) {
+        inscricaoRepository.delete(this.buscarEntidadePorUsuarioIdEEventoId(usuarioId, eventoId));
     }
 
 }
