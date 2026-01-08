@@ -34,7 +34,7 @@ public class ReservaController {
 
     private final ReservaService reservaService;
 
-     @PostMapping
+    @PostMapping
     public ResponseEntity<ReservaResponseDTO> criar(@RequestBody @Valid ReservaRequestDTO reservaRequest) {
         ReservaResponseDTO novaReserva = reservaService.criar(reservaRequest);
 
