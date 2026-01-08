@@ -78,3 +78,5 @@ Para rodar todos os casos de testes:
 * Testes de Integração: Código implementado para testar fluxo de criar usuário, evento, inscrição e realizar entrada. Não consegui excecutar este teste.
 
 * Configuração Pronta com Docker: A aplicação já vem configurada para rodar em containers. Com um único comando, o Docker baixa e configura tudo o que é necessário (Java, API e Banco de Dados), garantindo que o projeto funcione em qualquer máquina sem precisar instalar nada manualmente.
+
+* Gestão de Reservas e Conversão: Implementação de um fluxo de reservas que permite ao usuário garantir uma vaga temporária. Inclui lógica para converter essas reservas em inscrições definitivas de forma atômica, garantindo a integridade dos dados e o controle de expiração.
