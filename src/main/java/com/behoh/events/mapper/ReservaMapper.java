@@ -18,6 +18,7 @@ public interface ReservaMapper {
     @Mapping(source= "evento.id", target = "eventoId")
     ReservaResponseDTO entityToResponseDto(Reserva reserva);
 
+    @Mapping(target = "id", ignore = true)
     @Mapping(target = "usuario", ignore = true)
     @Mapping(target = "evento", ignore = true)
     @Mapping(target = "dataReserva", ignore = true)
@@ -26,6 +27,7 @@ public interface ReservaMapper {
 
     List<ReservaResponseDTO> entityentityToResponseDtoList(List<Reserva> reservas);
 
+    @Mapping(target = "id", ignore = true)
     @Mapping(target = "usuario", ignore = true)
     @Mapping(target = "evento", ignore = true)
     void updateEntityFromUpdateDto(ReservaUpdateDTO dto, @MappingTarget Reserva reserva);
