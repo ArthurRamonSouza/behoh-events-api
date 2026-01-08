@@ -95,7 +95,7 @@ class InscricaoServiceTest {
         when(usuarioRepository.findById(1L)).thenReturn(Optional.of(usuario));
         when(eventoRepository.findById(1L)).thenReturn(Optional.of(evento));
         when(inscricaoRepository.save(any(Inscricao.class))).thenReturn(inscricao);
-        when(inscricaoMapper.toResponseDTO(any(Inscricao.class))).thenReturn(responseDTO);
+        when(inscricaoMapper.entityToResponseDto(any(Inscricao.class))).thenReturn(responseDTO);
 
         InscricaoRequestDTO inscricaoRequest = new InscricaoRequestDTO(usuario.getId(), evento.getId());
         InscricaoResponseDTO response = service.criar(inscricaoRequest);
@@ -148,7 +148,7 @@ class InscricaoServiceTest {
         InscricaoResponseDTO responseDTO = new InscricaoResponseDTO(1L, 1L, true, InscricaoStatus.ATIVA, LocalDateTime.now());
 
         when(inscricaoRepository.findByUsuarioIdAndEventoId(1L, 1L)).thenReturn(Optional.of(inscricao));
-        when(inscricaoMapper.toResponseDTO(inscricao)).thenReturn(responseDTO);
+        when(inscricaoMapper.entityToResponseDto(inscricao)).thenReturn(responseDTO);
 
         InscricaoResponseDTO response = service.registrarEntrada(1L, 1L);
 
