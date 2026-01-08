@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -22,15 +23,18 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.behoh.events.dto.inscricao.InscricaoRequestDTO;
 import com.behoh.events.dto.inscricao.InscricaoResponseDTO;
 import com.behoh.events.exception.ResourceNotFoundException;
+import com.behoh.events.mapper.EventoMapper;
 import com.behoh.events.mapper.InscricaoMapper;
+import com.behoh.events.mapper.UsuarioMapper;
 import com.behoh.events.model.Evento;
 import com.behoh.events.model.Usuario;
 import com.behoh.events.model.Inscricao;
 import com.behoh.events.model.InscricaoStatus;
-import com.behoh.events.repository.EventoRepository;
+import com.behoh.events.model.Reserva;
+import com.behoh.events.model.ReservaStatus;
 import com.behoh.events.repository.InscricaoRepository;
-import com.behoh.events.repository.UsuarioRepository;
 import com.behoh.events.validator.cancelamento.CancelarInscricaoValidator;
+import com.behoh.events.validator.conversao.ConversaoReservaInscricaoValidator;
 import com.behoh.events.validator.entrada.EntradaEventoValidator;
 import com.behoh.events.validator.inscricao.CriacaoValidator;
 
@@ -44,13 +48,22 @@ class InscricaoServiceTest {
     private InscricaoRepository inscricaoRepository;
 
     @Mock
-    private UsuarioRepository usuarioRepository;
+    private UsuarioService usuarioService;
 
     @Mock
-    private EventoRepository eventoRepository;
+    private EventoService eventoService;
+
+    @Mock
+    private ReservaService reservaService;
 
     @Mock
     private InscricaoMapper inscricaoMapper;
+
+    @Mock
+    private UsuarioMapper usuarioMapper;
+
+    @Mock
+    private EventoMapper eventoMapper;
 
     @Mock
     private List<CriacaoValidator> criacaoValidators;
@@ -60,6 +73,9 @@ class InscricaoServiceTest {
 
     @Mock
     private List<CancelarInscricaoValidator> cancelarInscricaoValidators;
+
+    @Mock
+    private List<ConversaoReservaInscricaoValidator> conversaoReservaInscricaoValidators;
 
     @Test
     void deveCriarInscricaoQuandoDadosValidos() {
@@ -92,8 +108,6 @@ class InscricaoServiceTest {
             inscricao.getDataInscricao()
         );
 
-        when(usuarioRepository.findById(1L)).thenReturn(Optional.of(usuario));
-        when(eventoRepository.findById(1L)).thenReturn(Optional.of(evento));
         when(inscricaoRepository.save(any(Inscricao.class))).thenReturn(inscricao);
         when(inscricaoMapper.entityToResponseDto(any(Inscricao.class))).thenReturn(responseDTO);
 
@@ -107,8 +121,8 @@ class InscricaoServiceTest {
 
     @Test
     void deveLancarExcecaoQuandoUsuarioNaoExiste() {
-        when(usuarioRepository.findById(1L)).thenReturn(Optional.empty());
-
+        when(usuarioService.buscarEntidadePorId(1L)).thenThrow(ResourceNotFoundException.class);
+        
         InscricaoRequestDTO request = new InscricaoRequestDTO(1L, 1L);
 
         assertThrows(ResourceNotFoundException.class, () -> service.criar(request));
@@ -118,8 +132,8 @@ class InscricaoServiceTest {
     void deveLancarExcecaoQuandoEventoNaoExiste() {
         Usuario usuario = Usuario.builder().id(1L).nome("Arthur Ramon").build();
 
-        when(usuarioRepository.findById(1L)).thenReturn(Optional.of(usuario));
-        when(eventoRepository.findById(1L)).thenReturn(Optional.empty());
+        when(usuarioService.buscarEntidadePorId(1L)).thenReturn(usuario);
+        when(eventoService.buscarEntidadePorId(1L)).thenThrow(ResourceNotFoundException.class);
 
         InscricaoRequestDTO request = new InscricaoRequestDTO(1L, 1L);
 
@@ -166,6 +180,32 @@ class InscricaoServiceTest {
 
         assertEquals(InscricaoStatus.CANCELADA, inscricao.getStatus());
         verify(inscricaoRepository, never()).delete(any());
+    }
+
+    @Test
+    void deveConverterReservaParaInscricao() {
+        Long usuarioId = 1L;
+        Long eventoId = 1L;
+
+        Usuario usuario = Usuario.builder().id(usuarioId).nome("Arthur").build();
+        Evento evento = Evento.builder().id(eventoId).nome("Evento Teste").build();
+
+        Reserva reserva = Reserva.builder()
+        .usuario(usuario)
+        .evento(evento)
+        .status(ReservaStatus.PENDENTE)
+        .dataExpiracao(LocalDateTime.now().plusDays(1))
+        .build();
+
+        when(reservaService.buscarEntidadePorUsuarioIdEEventoId(usuarioId, eventoId)).thenReturn(reserva);
+
+        service.converterReservaParaInscricao(usuarioId, eventoId);
+        
+        assertEquals(ReservaStatus.CONVERTIDA, reserva.getStatus());
+
+        conversaoReservaInscricaoValidators.forEach(v -> verify(v).validar(reserva));
+
+        verify(inscricaoRepository, times(1)).save(any(Inscricao.class));
     }
 
 }
