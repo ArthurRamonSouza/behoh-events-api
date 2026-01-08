@@ -99,6 +99,8 @@ public class InscricaoService {
 
         reserva.setStatus(ReservaStatus.CONVERTIDA);
 
+        inscricaoRepository.save(inscricao);
+
         return inscricaoMapper.entityToResponseDto(inscricao);
     }
 
