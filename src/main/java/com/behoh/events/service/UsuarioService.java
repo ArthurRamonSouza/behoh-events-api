@@ -29,7 +29,7 @@ public class UsuarioService {
         return usuarioMapper.toResponseDTO(usuario); 
     }   
     
-    private Usuario buscarEntidadePorId(Long id) {
+    public Usuario buscarEntidadePorId(Long id) {
         return usuarioRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("Usuario", "ID", id));
     }

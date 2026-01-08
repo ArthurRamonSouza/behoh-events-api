@@ -16,9 +16,7 @@ import com.behoh.events.model.Evento;
 import com.behoh.events.model.Inscricao;
 import com.behoh.events.model.InscricaoStatus;
 import com.behoh.events.model.Usuario;
-import com.behoh.events.repository.EventoRepository;
 import com.behoh.events.repository.InscricaoRepository;
-import com.behoh.events.repository.UsuarioRepository;
 import com.behoh.events.validator.cancelamento.CancelarInscricaoValidator;
 import com.behoh.events.validator.entrada.EntradaEventoValidator;
 import com.behoh.events.validator.inscricao.CriacaoValidator;
@@ -30,8 +28,8 @@ import lombok.AllArgsConstructor;
 public class InscricaoService {
 
     private final InscricaoRepository inscricaoRepository;
-    private final UsuarioRepository usuarioRepository;
-    private final EventoRepository eventoRepository;
+    private final UsuarioService usuarioService;
+    private final EventoService eventoService;
     private final InscricaoMapper inscricaoMapper;
     private final List<CriacaoValidator> criacaoValidators;
     private final List<EntradaEventoValidator> entradaEventoValidators;
@@ -39,19 +37,17 @@ public class InscricaoService {
 
     @Transactional
     public InscricaoResponseDTO criar(InscricaoRequestDTO inscricaoRequest) {
-        Usuario usuario = usuarioRepository.findById(inscricaoRequest.usuarioId())
-        .orElseThrow(() -> new ResourceNotFoundException("Usuario", "ID", inscricaoRequest.usuarioId()));
+        Usuario usuario = usuarioService.buscarEntidadePorId(inscricaoRequest.usuarioId());
     
-        Evento evento = eventoRepository.findById(inscricaoRequest.eventoId())
-        .orElseThrow(() -> new ResourceNotFoundException("Evento", "ID", inscricaoRequest.eventoId()));
+        Evento evento = eventoService.buscarEntidadePorId(inscricaoRequest.eventoId());
         
         criacaoValidators.forEach(validator -> validator.validar(usuario, evento));
         
         Inscricao inscricao = Inscricao.builder()
-            .usuario(usuario)
-            .evento(evento)
-            .entradaRealizada(false)
-            .build();
+        .usuario(usuario)
+        .evento(evento)
+        .entradaRealizada(false)
+        .build();
 
         inscricaoRepository.save(inscricao);
 

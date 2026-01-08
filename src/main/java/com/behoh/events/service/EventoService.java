@@ -29,7 +29,7 @@ public class EventoService {
         return eventoMapper.toResponseDTO(evento);
     }
 
-    private Evento buscarEntidadePorId(Long id) {
+    public Evento buscarEntidadePorId(Long id) {
         return eventoRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("Evento", "ID", id));
     }
