@@ -77,8 +77,8 @@ public class InscricaoController {
 
     @PutMapping("/usuario/{usuarioId}/evento/{eventoId}")
     public ResponseEntity<InscricaoResponseDTO> atualizar(@PathVariable @Positive Long usuarioId, @PathVariable @Positive Long eventoId, @RequestBody @Valid InscricaoUpdateDTO inscricaoUpdate) {
-        InscricaoResponseDTO atualizada = inscricaoService.atualizar(usuarioId, eventoId, inscricaoUpdate);
-        return ResponseEntity.ok(atualizada);
+        InscricaoResponseDTO inscricaoAtualizada = inscricaoService.atualizar(usuarioId, eventoId, inscricaoUpdate);
+        return ResponseEntity.ok(inscricaoAtualizada);
     }
 
     @DeleteMapping("/usuario/{usuarioId}/evento/{eventoId}/cancelar")
