@@ -20,4 +20,6 @@ public interface InscricaoRepository extends JpaRepository<Inscricao, Long> {
 
     Optional<Inscricao> findByUsuarioIdAndEventoId(Long usuarioId, Long eventoId);
 
+    boolean existsByUsuarioIdAndEventoId(Long usuarioId, Long eventoId);
+
 }

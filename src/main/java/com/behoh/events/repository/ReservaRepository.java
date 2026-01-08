@@ -19,4 +19,6 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     Page<Reserva> findByEventoId(Long eventoId, Pageable pageable);
 
     Optional<Reserva> findByUsuarioIdAndEventoId(Long usuarioId, Long eventoId);
+
+    boolean existsByUsuarioIdAndEventoId(Long usuarioId, Long eventoId);
 }
