@@ -24,9 +24,9 @@ public class UsuarioService {
 
     @Transactional()
     public UsuarioResponseDTO criar(UsuarioRequestDTO usuarioRequest) {
-        Usuario usuario = usuarioMapper.toEntity(usuarioRequest);
+        Usuario usuario = usuarioMapper.requestDtoToEntity(usuarioRequest);
         usuario = usuarioRepository.save(usuario);
-        return usuarioMapper.toResponseDTO(usuario); 
+        return usuarioMapper.entityToResponseDto(usuario); 
     }   
     
     public Usuario buscarEntidadePorId(Long id) {
@@ -36,20 +36,20 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public UsuarioResponseDTO buscarPorId(Long id){
-        return usuarioMapper.toResponseDTO(this.buscarEntidadePorId(id));
+        return usuarioMapper.entityToResponseDto(this.buscarEntidadePorId(id));
     }
 
     @Transactional(readOnly = true)
     public Page<UsuarioResponseDTO> buscarTodos(Pageable pageable) {
         Page<Usuario> usuarios = usuarioRepository.findAll(pageable);
-        return usuarios.map(usuarioMapper::toResponseDTO);
+        return usuarios.map(usuarioMapper::entityToResponseDto);
     }
 
     @Transactional
     public UsuarioResponseDTO atualizar(Long id, UsuarioUpdateDTO usuarioUpdate) {
         Usuario usuarioExistente = this.buscarEntidadePorId(id);
-        usuarioMapper.updateEntityFromDto(usuarioUpdate, usuarioExistente);
-        return usuarioMapper.toResponseDTO(usuarioExistente);
+        usuarioMapper.updateEntityFromUpdateDto(usuarioUpdate, usuarioExistente);
+        return usuarioMapper.entityToResponseDto(usuarioExistente);
     }
 
     @Transactional

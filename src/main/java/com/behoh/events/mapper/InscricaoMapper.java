@@ -18,7 +18,7 @@ public interface InscricaoMapper {
 
     @Mapping(source = "usuario.id", target = "usuarioId")
     @Mapping(source = "evento.id", target = "eventoId")
-    InscricaoResponseDTO toResponseDTO(Inscricao inscricao);
+    InscricaoResponseDTO entityToResponseDto(Inscricao inscricao);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "usuario", ignore = true)
@@ -26,14 +26,14 @@ public interface InscricaoMapper {
     @Mapping(target = "entradaRealizada", ignore = true)
     @Mapping(target = "dataInscricao", ignore = true)
     @Mapping(target = "status", ignore = true)
-    Inscricao toInscricao(InscricaoRequestDTO dto);
+    Inscricao requestDtoToEntity(InscricaoRequestDTO dto);
 
-    List<InscricaoResponseDTO> toResponseDTOList(List<Inscricao> inscricoes);
+    List<InscricaoResponseDTO> entityListToResponseDtoList(List<Inscricao> inscricoes);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "usuario", ignore = true)
     @Mapping(target = "evento", ignore = true)
-    void updateEntityFromDto(InscricaoUpdateDTO dto, @MappingTarget Inscricao inscricao);
+    void updateEntityFromUpdateDto(InscricaoUpdateDTO dto, @MappingTarget Inscricao inscricao);
 
 }

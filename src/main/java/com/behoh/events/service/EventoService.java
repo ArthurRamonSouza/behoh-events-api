@@ -24,9 +24,9 @@ public class EventoService {
 
     @Transactional
     public EventoResponseDTO criar(EventoRequestDTO eventoRequest) {
-        Evento evento = eventoMapper.toEvento(eventoRequest);
+        Evento evento = eventoMapper.requestDtoToEntity(eventoRequest);
         evento = eventoRepository.save(evento);
-        return eventoMapper.toResponseDTO(evento);
+        return eventoMapper.entityToResponseDto(evento);
     }
 
     public Evento buscarEntidadePorId(Long id) {
@@ -36,19 +36,19 @@ public class EventoService {
 
     @Transactional(readOnly = true)
     public EventoResponseDTO buscarPorId(Long id) {
-        return eventoMapper.toResponseDTO(this.buscarEntidadePorId(id));
+        return eventoMapper.entityToResponseDto(this.buscarEntidadePorId(id));
     }
 
     @Transactional(readOnly = true)
     public Page<EventoResponseDTO> buscarTodos(Pageable pageable) {
-        return eventoRepository.findAll(pageable).map(eventoMapper::toResponseDTO);
+        return eventoRepository.findAll(pageable).map(eventoMapper::entityToResponseDto);
     }
 
     @Transactional
     public EventoResponseDTO atualizar(Long id, EventoUpdateDTO eventoUpdate) {
         Evento eventoExistente = this.buscarEntidadePorId(id);
-        eventoMapper.updateEntityFromDto(eventoUpdate, eventoExistente);
-        return eventoMapper.toResponseDTO(eventoExistente);
+        eventoMapper.updateEntityFromUpdateDto(eventoUpdate, eventoExistente);
+        return eventoMapper.entityToResponseDto(eventoExistente);
     }
 
     @Transactional

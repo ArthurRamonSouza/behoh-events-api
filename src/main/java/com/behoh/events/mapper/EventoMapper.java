@@ -16,15 +16,15 @@ import com.behoh.events.model.Evento;
 @Mapper(componentModel = "spring")
 public interface EventoMapper {
 
-    EventoResponseDTO toResponseDTO(Evento evento);
+    EventoResponseDTO entityToResponseDto(Evento evento);
 
     @Mapping(target = "id", ignore = true)
-    Evento toEvento(EventoRequestDTO dto);
+    Evento requestDtoToEntity(EventoRequestDTO dto);
 
-    List<EventoResponseDTO> toResponseDTOList(List<Evento> eventos);
+    List<EventoResponseDTO> entityListToResponseDtoList(List<Evento> eventos);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
-    void updateEntityFromDto(EventoUpdateDTO dto, @MappingTarget Evento evento);
+    void updateEntityFromUpdateDto(EventoUpdateDTO dto, @MappingTarget Evento evento);
 
 }
