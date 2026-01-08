@@ -1,6 +1,5 @@
 package com.behoh.events.service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -15,6 +14,7 @@ import com.behoh.events.exception.ResourceNotFoundException;
 import com.behoh.events.mapper.InscricaoMapper;
 import com.behoh.events.model.Evento;
 import com.behoh.events.model.Inscricao;
+import com.behoh.events.model.InscricaoStatus;
 import com.behoh.events.model.Usuario;
 import com.behoh.events.repository.EventoRepository;
 import com.behoh.events.repository.InscricaoRepository;
@@ -50,7 +50,6 @@ public class InscricaoService {
         Inscricao inscricao = Inscricao.builder()
             .usuario(usuario)
             .evento(evento)
-            .dataInscricao(LocalDateTime.now())
             .entradaRealizada(false)
             .build();
 
@@ -69,6 +68,7 @@ public class InscricaoService {
         Inscricao inscricao = this.buscarEntidadePorUsuarioIdEEventoId(usuarioId, eventoId);
         entradaEventoValidators.forEach(validator -> validator.validar(inscricao));
         inscricao.setEntradaRealizada(true);
+        inscricao.setStatus(InscricaoStatus.REALIZADA);
         return inscricaoMapper.toResponseDTO(inscricao);
     }
 
@@ -76,7 +76,7 @@ public class InscricaoService {
     public void cancelarInscricao(Long usuarioId, Long eventoId) {
         Inscricao inscricao = this.buscarEntidadePorUsuarioIdEEventoId(usuarioId, eventoId);
         cancelarInscricaoValidators.forEach(validator -> validator.validar(inscricao));
-        inscricaoRepository.delete(inscricao);
+        inscricao.setStatus(InscricaoStatus.CANCELADA);
     }
 
     @Transactional(readOnly = true)

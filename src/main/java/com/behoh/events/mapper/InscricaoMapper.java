@@ -25,6 +25,7 @@ public interface InscricaoMapper {
     @Mapping(target = "evento", ignore = true)
     @Mapping(target = "entradaRealizada", ignore = true)
     @Mapping(target = "dataInscricao", ignore = true)
+    @Mapping(target = "status", ignore = true)
     Inscricao toInscricao(InscricaoRequestDTO dto);
 
     List<InscricaoResponseDTO> toResponseDTOList(List<Inscricao> inscricoes);

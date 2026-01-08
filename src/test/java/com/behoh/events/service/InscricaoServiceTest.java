@@ -1,9 +1,11 @@
 package com.behoh.events.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -24,6 +26,7 @@ import com.behoh.events.mapper.InscricaoMapper;
 import com.behoh.events.model.Evento;
 import com.behoh.events.model.Usuario;
 import com.behoh.events.model.Inscricao;
+import com.behoh.events.model.InscricaoStatus;
 import com.behoh.events.repository.EventoRepository;
 import com.behoh.events.repository.InscricaoRepository;
 import com.behoh.events.repository.UsuarioRepository;
@@ -84,7 +87,8 @@ class InscricaoServiceTest {
         InscricaoResponseDTO responseDTO = new InscricaoResponseDTO(
             usuario.getId(), 
             evento.getId(), 
-            false, 
+            false,
+            InscricaoStatus.ATIVA,
             inscricao.getDataInscricao()
         );
 
@@ -141,7 +145,7 @@ class InscricaoServiceTest {
         .entradaRealizada(false)
         .build();
 
-        InscricaoResponseDTO responseDTO = new InscricaoResponseDTO(1L, 1L, true, LocalDateTime.now());
+        InscricaoResponseDTO responseDTO = new InscricaoResponseDTO(1L, 1L, true, InscricaoStatus.ATIVA, LocalDateTime.now());
 
         when(inscricaoRepository.findByUsuarioIdAndEventoId(1L, 1L)).thenReturn(Optional.of(inscricao));
         when(inscricaoMapper.toResponseDTO(inscricao)).thenReturn(responseDTO);
@@ -160,7 +164,8 @@ class InscricaoServiceTest {
 
         service.cancelarInscricao(1L, 1L);
 
-        verify(inscricaoRepository).delete(inscricao);
+        assertEquals(InscricaoStatus.CANCELADA, inscricao.getStatus());
+        verify(inscricaoRepository, never()).delete(any());
     }
 
 }

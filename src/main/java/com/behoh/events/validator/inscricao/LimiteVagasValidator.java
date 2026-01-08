@@ -19,7 +19,7 @@ public class LimiteVagasValidator implements CriacaoValidator {
     public void validar(Usuario usuario, Evento evento) {
         Long registered = inscricaoRepository.countByEventoId(evento.getId());
         if (registered >= evento.getVagas()) {
-            throw new BusinessException("Inscricao", "Vagas preenchidas!");
+            throw new BusinessException("Inscricao", "Evento sem vagas disponíveis.");
         }
     }
 
