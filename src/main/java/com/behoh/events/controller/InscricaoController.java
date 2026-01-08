@@ -39,9 +39,8 @@ public class InscricaoController {
         InscricaoResponseDTO novaInscricao = inscricaoService.criar(inscricaoRequest);
 
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
-        .queryParam("usuarioId", novaInscricao.usuarioId())
-        .queryParam("eventoId", novaInscricao.eventoId())
-        .build()
+        .path("/usuario/{usuarioId}/evento/{eventoId}")
+        .buildAndExpand(novaInscricao.usuarioId(), novaInscricao.eventoId())
         .toUri();
 
         return ResponseEntity.created(uri).body(novaInscricao);
@@ -73,6 +72,18 @@ public class InscricaoController {
     public ResponseEntity<InscricaoResponseDTO> registrarEntrada(@PathVariable @Positive Long usuarioId, @PathVariable @Positive Long eventoId) {
         InscricaoResponseDTO entradaRegistrada = inscricaoService.registrarEntrada(usuarioId, eventoId);
         return ResponseEntity.ok(entradaRegistrada);
+    }
+
+    @PostMapping("/converter/{usuarioId}/evento/{eventoId}")
+    public ResponseEntity<InscricaoResponseDTO> converterReserva(@PathVariable @Positive Long usuarioId, @PathVariable @Positive Long eventoId) {
+        InscricaoResponseDTO novaInscricao = inscricaoService.converterReservaParaInscricao(usuarioId, eventoId);
+
+        URI uri = ServletUriComponentsBuilder.fromCurrentServletMapping()
+        .path("/inscricoes/usuario/{usuarioId}/evento/{eventoId}")
+        .buildAndExpand(novaInscricao.usuarioId(), novaInscricao.eventoId())
+        .toUri();
+
+        return ResponseEntity.created(uri).body(novaInscricao);
     }
 
     @PutMapping("/usuario/{usuarioId}/evento/{eventoId}")
