@@ -9,6 +9,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import org.springframework.web.servlet.NoHandlerFoundException;
+
 import com.behoh.events.dto.error.ErrorResponse;
 
 import jakarta.validation.ConstraintViolationException;
@@ -28,7 +30,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
     }
 
-    // 2. Trata Recursos Não Encontrados (404)
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(ResourceNotFoundException ex) {
         ErrorResponse erro = ErrorResponse.builder()
@@ -68,6 +69,18 @@ public class GlobalExceptionHandler {
         .build();
 
         return ResponseEntity.badRequest().body(erro);
+    }
+
+    @ExceptionHandler(NoHandlerFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoHandlerFound(NoHandlerFoundException ex) {
+        ErrorResponse erro = ErrorResponse.builder()
+        .titulo("Caminho não encontrado")
+        .status(HttpStatus.NOT_FOUND.value())
+        .timestamp(LocalDateTime.now())
+        .mensagem(String.format("A rota %s não foi encontrada. Verifique a URL (evite barras extras no final).", ex.getRequestURL()))
+        .build();
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
     }
 
     @ExceptionHandler(Exception.class)
