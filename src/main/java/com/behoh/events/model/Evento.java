@@ -27,14 +27,16 @@ public class Evento {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String nome;
 
+    @Column(nullable = false)
     private int vagas;
 
-    @Column(name = "data_inicio")
+    @Column(name = "data_inicio", nullable = false)
     private LocalDateTime dataInicio;
     
-    @Column(name = "data_fim")
+    @Column(name = "data_fim", nullable = false)
     private LocalDateTime dataFim;
 
 }
